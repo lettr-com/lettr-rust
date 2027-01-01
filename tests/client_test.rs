@@ -43,6 +43,7 @@ async fn auth_check() {
             "message": "API key is valid.",
             "data": {
                 "team_id": 42,
+                "region": "eu",
                 "timestamp": "2024-01-15T10:00:00Z"
             }
         })))
@@ -54,6 +55,30 @@ async fn auth_check() {
 
     assert_eq!(response.message, "API key is valid.");
     assert_eq!(response.data.team_id, 42);
+    assert_eq!(response.data.region.as_deref(), Some("eu"));
+}
+
+#[tokio::test]
+async fn auth_check_without_region() {
+    let server = MockServer::start().await;
+
+    Mock::given(method("GET"))
+        .and(path("/auth/check"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "message": "API key is valid.",
+            "data": {
+                "team_id": 42,
+                "timestamp": "2024-01-15T10:00:00Z"
+            }
+        })))
+        .mount(&server)
+        .await;
+
+    let client = client(&server);
+    let response = client.auth_check().await.unwrap();
+
+    assert_eq!(response.data.team_id, 42);
+    assert_eq!(response.data.region, None);
 }
 
 #[tokio::test]
