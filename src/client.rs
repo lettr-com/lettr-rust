@@ -156,6 +156,9 @@ pub struct AuthCheckResponse {
 pub struct AuthCheckData {
     /// The team ID associated with the API key.
     pub team_id: i64,
+    /// The data region of the team's account, "eu" or "us".
+    #[serde(default)]
+    pub region: Option<String>,
     /// Timestamp of the auth check.
     pub timestamp: String,
 }

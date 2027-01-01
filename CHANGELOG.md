@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`region` on the auth check response** - the data region of the team's account, `"eu"` or `"us"`. `None` when the API does not send it.
+
 ## [1.7.0] - 2026-09-21
 
 Scheduled emails are now Lettr's own, not the sending provider's, and this release follows the API that made them so. `get_scheduled()` was returning `Err` for every email that had not been sent yet; that is fixed, and `list_scheduled()` is new. Upgrading needs two changes at most: `schedule()` and `schedule_with_quota()` return the new `ScheduledEmail` and `ScheduledEmailWithQuota`, and the id they hand back is now Lettr's `sch_` id rather than the provider's - if you stored that id to correlate **webhook events**, read `transmission_id` instead. `ScheduledTransmission` still compiles, as a deprecated alias.
